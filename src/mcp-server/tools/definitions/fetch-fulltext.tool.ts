@@ -2032,7 +2032,12 @@ export const fetchFulltextTool = tool('pubmed_fetch_fulltext', {
     europePmc: serverConfig.europepmcEnabled,
     unpaywall: Boolean(serverConfig.unpaywallEmail),
   }),
-  annotations: { readOnlyHint: true, openWorldHint: true },
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
   _meta: conceptMeta([SCHEMA_SCHOLARLY_ARTICLE, EDAM_DATA_RETRIEVAL]),
   sourceUrl:
     'https://github.com/cyanheads/pubmed-mcp-server/blob/main/src/mcp-server/tools/definitions/fetch-fulltext.tool.ts',

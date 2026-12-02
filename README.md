@@ -260,6 +260,13 @@ See [`.env.example`](./.env.example) for every server setting and the common fra
 
 ## Running the server
 
+A separate [Cloudflare Workers Free deployment](docs/cloudflare-workers.md)
+supports Dough-Pro's educational food-science literature queries using the native
+`createWorkerHandler`. It includes local Wrangler configuration and OpenAI domain
+verification, with a reduced tool surface and documented CPU/runtime limits.
+The Node/Bun implementation below remains available. Nothing is deployed by the
+local build or test commands.
+
 ### Local development
 
 Requires [Bun v1.4.4](https://bun.sh/) or higher (or Node.js v24+).

@@ -11,6 +11,7 @@ export default mergeConfig(
       // Vitest's fork pool calls `channel.unref()` on each worker's IPC channel, which Bun lacks; Node keeps forks.
       ...(process.versions.bun && { pool: 'threads' as const }),
       include: ['tests/**/*.test.ts'],
+      exclude: ['tests/workers/**/*.test.ts'],
     },
   }),
 );

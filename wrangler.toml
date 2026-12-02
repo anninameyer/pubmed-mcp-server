@@ -1,0 +1,51 @@
+name = "dough-pro-literature"
+main = "src/worker.ts"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+# No paid bindings, Durable Objects, AI, storage, or scheduled jobs.
+# Keep the account on Workers Free; Wrangler cannot select an account's plan.
+[alias]
+"@duckdb/node-api" = "./src/worker-unavailable.ts"
+# Optional framework features, unused by the literature tools. Wrangler follows
+# their lazy imports even though the Workers runtime never calls them.
+"openai" = "./src/worker-unavailable.ts"
+"diff" = "./src/worker-unavailable.ts"
+"papaparse" = "./src/worker-unavailable.ts"
+"chrono-node" = "./src/worker-unavailable.ts"
+"partial-json" = "./src/worker-unavailable.ts"
+"pdf-lib" = "./src/worker-unavailable.ts"
+"@hono/otel" = "./src/worker-unavailable.ts"
+"@supabase/supabase-js" = "./src/worker-unavailable.ts"
+"@opentelemetry/instrumentation-http" = "./src/worker-unavailable.ts"
+"@opentelemetry/exporter-metrics-otlp-http" = "./src/worker-unavailable.ts"
+"@opentelemetry/exporter-trace-otlp-http" = "./src/worker-unavailable.ts"
+"@opentelemetry/instrumentation-pino" = "./src/worker-unavailable.ts"
+"@opentelemetry/resources" = "./src/worker-unavailable.ts"
+"@opentelemetry/sdk-metrics" = "./src/worker-unavailable.ts"
+"@opentelemetry/sdk-node" = "./src/worker-unavailable.ts"
+"@opentelemetry/sdk-trace" = "./src/worker-unavailable.ts"
+"@opentelemetry/semantic-conventions" = "./src/worker-unavailable.ts"
+"@opentelemetry/sdk-logs" = "./src/worker-unavailable.ts"
+"@opentelemetry/exporter-logs-otlp-http" = "./src/worker-unavailable.ts"
+
+[vars]
+ENVIRONMENT = "production"
+LOG_LEVEL = "warning"
+MCP_AUTH_MODE = "none"
+MCP_HTTP_ENDPOINT_PATH = "/mcp"
+MCP_HTTP_MAX_BODY_BYTES = "65536"
+STORAGE_PROVIDER_TYPE = "in-memory"
+CANVAS_PROVIDER_TYPE = "none"
+OTEL_ENABLED = "false"
+NCBI_TOOL_IDENTIFIER = "dough-pro-literature"
+NCBI_MAX_CONCURRENT = "2"
+NCBI_MAX_RETRIES = "0"
+NCBI_TIMEOUT_MS = "10000"
+NCBI_TOTAL_DEADLINE_MS = "15000"
+EUROPEPMC_ENABLED = "true"
+EUROPEPMC_MAX_RETRIES = "0"
+EUROPEPMC_TIMEOUT_MS = "10000"
+EUROPEPMC_TOTAL_DEADLINE_MS = "15000"

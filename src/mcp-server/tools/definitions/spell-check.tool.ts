@@ -67,7 +67,12 @@ function skippedChecksNotice(skipped: readonly ESpellSkippedCheck[]): string {
 export const spellCheckTool = tool('pubmed_spell_check', {
   description:
     "Spell-check a PubMed search query against NCBI ESpell and get the corrected query back. Use after a zero-hit or thin `pubmed_search_articles` result, or when a drug, gene, disease, or author name may be misspelled. Corrections are applied in place, so field tags, operators, spacing, and gene symbols stay as written (`alzhiemer diseese treatmnt outcomse` → `alzheimer disease treatment outcomes`). The value of an indexed field — MeSH, publication type, journal, author, language, subset, and the like (`aged[mh]`, `free full text[sb]`, `zhang y[au]`) — is kept as written, misspelled or not, since the ESpell dictionary is not the index that field searches; free-text fields such as `[tiab]`, `[ti]`, and `[tw]` are corrected. Words in all capitals, with digits or non-ASCII letters, or differing only in case are never changed, nor is a single letter swapped for another (`q fever`, the initial in `smith q`), words after a number or symbol ESpell skips are left as written, and `hasSuggestion` is false when no correction was applied. Each correction is checked against PubMed first: one with under a tenth of the PubMed records of the word it replaces is dropped and the word kept (`tirzepatide`, which ESpell would turn into `irzepatide`), unless ESpell's MeSH dictionary offers a spelling PubMed holds more often than the word (`tirzepatid` → `tirzepatide`). A check that cannot run leaves ESpell's correction applied, or the dropped word as written, and `notice` names it. Re-run the search with `corrected`.",
-  annotations: { readOnlyHint: true, openWorldHint: true },
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
   _meta: conceptMeta([SCHEMA_SEARCH_ACTION]),
   sourceUrl:
     'https://github.com/cyanheads/pubmed-mcp-server/blob/main/src/mcp-server/tools/definitions/spell-check.tool.ts',

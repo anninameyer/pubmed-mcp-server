@@ -156,7 +156,12 @@ type MetricsRecord = z.infer<typeof MetricsRecordSchema>;
 
 export const fetchCitationMetricsTool = tool('pubmed_fetch_citation_metrics', {
   description: `Fetch NIH iCite citation metrics for PubMed articles: the Relative Citation Ratio (RCR), NIH percentile, citation count, citations per year, expected and field citation rates, the Approximate Potential to Translate (APT), the human, animal, and molecular/cellular shares of each article's MeSH terms, and how many clinical articles cite it (set \`includeClinicalCitations\` for their PMIDs). RCR is a field- and year-normalized citation rate benchmarked to NIH-funded papers, whose median RCR is 1.0; iCite computes none for the most recent papers and marks recent ones provisional. iCite does not flag retractions — a retracted article keeps its metrics — so check pubmed_fetch_articles for retraction notices before relying on a record. Up to ${MAX_PMIDS} PMIDs per call; the first ${FETCH_LIMIT} distinct PMIDs are fetched and the rest returned in \`overLimit\`. PMIDs iCite has no record for are listed in \`unavailablePmids\`.`,
-  annotations: { readOnlyHint: true, openWorldHint: true },
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
   _meta: conceptMeta([SCHEMA_SCHOLARLY_ARTICLE, EDAM_DATA_RETRIEVAL, EDAM_PUBMED_ID]),
   sourceUrl:
     'https://github.com/cyanheads/pubmed-mcp-server/blob/main/src/mcp-server/tools/definitions/fetch-citation-metrics.tool.ts',

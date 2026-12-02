@@ -33,6 +33,9 @@
 /bun.lock
 /bunfig.toml
 /wrangler.toml
+/.wrangler/
+/.dev.vars*
+/vitest.worker.config.ts
 /biome.json
 /tsconfig*.json
 /vitest.config.ts

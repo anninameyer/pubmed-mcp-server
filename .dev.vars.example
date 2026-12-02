@@ -1,0 +1,7 @@
+# Local development only. Copy to .dev.vars; never commit real values.
+# The OpenAI token must match the submission portal exactly, without a newline.
+OPENAI_APPS_CHALLENGE="replace-with-the-exact-challenge-token"
+# Optional literature API credentials/contact details:
+# NCBI_API_KEY=""
+# NCBI_ADMIN_EMAIL="you@example.com"
+# EUROPEPMC_EMAIL="you@example.com"
